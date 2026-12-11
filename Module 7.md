@@ -16,12 +16,47 @@ Else
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+struct eligible
+{
+    int age;
+    char n[50];
+};
+
+int main()
+{
+    struct eligible e[10];
+    int i;
+
+    printf("Enter name: ");
+    scanf("%s", e[0].n);
+
+    printf("Enter age: ");
+    scanf("%d", &e[0].age);
+
+    if (e[0].age <= 6)
+    {
+        printf("Vaccine Eligibility: No\n");
+    }
+    else
+    {
+        printf("Vaccine Eligibility: Yes\n");
+    }
+
+    printf("Name: %s\n", e[0].n);
+    printf("Age: %d\n", e[0].age);
+
+    return 0;
+}
+```
 
 
 Output:
 
-//paste your output here
+<img width="901" height="165" alt="image" src="https://github.com/user-attachments/assets/29f237c2-5197-47ea-ae33-eb7b1487b10a" />
+
 
 
 Result:
@@ -44,7 +79,39 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+struct numbers
+{
+    int a, b;
+};
+
+struct numbers add(struct numbers n)
+{
+    struct numbers sum;
+
+    sum.a = n.a + n.b;
+
+    return sum;
+}
+
+int main()
+{
+    struct numbers n, result;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    result = add(n);
+
+    printf("Sum = %d", result.a);
+
+    return 0;
+}
+
+```
 
 
 
@@ -52,7 +119,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="455" height="187" alt="image" src="https://github.com/user-attachments/assets/204fdcd7-9497-485b-bade-3039b100b7ad" />
+
 
 
 
@@ -86,7 +154,37 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int main()
+{
+    FILE *p;
+    char name[50];
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    p = fopen(name, "w");
+
+    if(p == NULL)
+    {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File created successfully\n");
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+
+```
 
 
 
@@ -94,7 +192,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="387" height="200" alt="image" src="https://github.com/user-attachments/assets/21b92db6-39e9-4097-ba9f-d533c7a152dd" />
+
 
 
 
@@ -133,15 +232,58 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int main()
+{
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+
+    if(p == NULL)
+    {
+        printf("File opening failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for(i = 0; i < num; i++)
+    {
+        printf("Enter string %d: ", i + 1);
+        scanf(" %[^\n]", text);
+
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+
+```
+
 
 
 
 
 Output:
 
+<img width="452" height="272" alt="image" src="https://github.com/user-attachments/assets/9d7ada97-ba6b-4aa1-af0a-17c79ca40b05" />
 
-//paste your output here
 
 
 
@@ -187,7 +329,56 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct subject
+{
+    char name[50];
+    int marks;
+};
+
+int main()
+{
+    struct subject *s;
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEnter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nSubject Details\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nSubject Name: %s", s[i].name);
+        printf("\nMarks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+
+```
 
 
 
@@ -195,9 +386,11 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="400" height="665" alt="image" src="https://github.com/user-attachments/assets/be76a8d2-8fce-4aa6-a7ee-d50d95c723c7" />
 
 
+## Result:
+   Thus, the program verified successfully
 
 
 
